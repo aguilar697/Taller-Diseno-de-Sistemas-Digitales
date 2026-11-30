@@ -107,18 +107,6 @@ La primera instrumentación mostró picos incluso al conectar punta y retorno al
 
 Tras corregir el retorno, sustituir el devanado y ajustar el cero y el signo del sensor, se obtuvo seguimiento a 3 V en una prueba limitada. Con referencia de 0,1 A pico, la fundamental fue 93,6 mA y el atraso fue de 5,7°. [Registro de puesta en marcha](../../Potencia/04_registro_laboratorio.md#primer-ensayo-completo-del-pr-a-3-v).
 
-### Formas de onda en la carga
-
-Las dos capturas muestran la traza de tensión del osciloscopio con consignas de 0,20 y 0,50 A pico. A 20 ms por división se observan aproximadamente diez ciclos en 200 ms, en concordancia con la referencia de 50 Hz. Las amplitudes de corriente estimadas por UART se presentan en la sección siguiente.
-
-![Captura scope_11 de la señal en la carga con consigna de 0,20 A pico](../../Potencia/mediciones_lab_osciloscopio/formas_onda_carga/scope_11.png)
-
-*Consigna de 0,20 A pico (`scope_11`).*
-
-![Captura scope_7 de la señal en la carga con consigna de 0,50 A pico](../../Potencia/mediciones_lab_osciloscopio/formas_onda_carga/scope_7.png)
-
-*Consigna de 0,50 A pico (`scope_7`). Los cursores abarcan un período de 20 ms.*
-
 ### Validación de la versión presentada
 
 El 26 de noviembre se ensayó la versión 82a8226 a 10 kHz, con bus fijo de 12 V. Se mantuvo el divisor del PR en 24 V. Se eligió esta combinación porque dio el mejor comportamiento del lazo observado durante la puesta a punto en el banco. La tabla usa muestras del ACS712 digitalizadas por el XADC y exportadas por UART. Un desfase negativo indica atraso respecto de la referencia.
@@ -159,15 +147,17 @@ La Figura 5 muestra cinco ciclos en régimen permanente con el bus fijo en 12 V,
 
 *Figura 5. Tensión diferencial medida con consigna de 0,20 A pico.*
 
-Las Figuras 6 y 7 muestran las capturas directas del osciloscopio para consignas de 0,20 A y 0,50 A pico. En ambas se observa la tensión diferencial sobre la resistencia de medida, incluidos los picos que aparecen en la traza. La captura de 0,50 A corresponde a un ensayo con bus fijo de 24 V.
+#### Formas de onda en la carga
+
+Las Figuras 6 y 7 muestran la tensión diferencial sobre la resistencia de medida para consignas de 0,20 y 0,50 A pico. A 20 ms por división se observan aproximadamente diez ciclos en 200 ms, en concordancia con la referencia de 50 Hz. La captura de 0,50 A corresponde a un ensayo con bus fijo de 24 V.
 
 ![Captura del osciloscopio con consigna de 0,20 A pico](potencia/figuras/0_2.png)
 
-*Figura 6. Tensión diferencial en el osciloscopio con consigna de 0,20 A pico.*
+*Figura 6. Consigna de 0,20 A pico (`scope_11`).*
 
 ![Captura del osciloscopio con consigna de 0,50 A pico](potencia/figuras/0_5.png)
 
-*Figura 7. Tensión diferencial en el osciloscopio con consigna de 0,50 A pico.*
+*Figura 7. Consigna de 0,50 A pico (`scope_7`). Los cursores abarcan un período de 20 ms.*
 
 ## Conclusiones
 
