@@ -141,6 +141,16 @@ La Figura 5 muestra cinco ciclos en régimen permanente con el bus fijo en 12 V,
 
 *Figura 5. Tensión diferencial medida con consigna de 0,20 A pico.*
 
+Las Figuras 6 y 7 muestran las capturas directas del osciloscopio para consignas de 0,20 A y 0,50 A pico. En ambas se observa la tensión diferencial sobre la resistencia de medida, incluidos los picos que aparecen en la traza. La captura de 0,50 A corresponde a un ensayo con bus fijo de 24 V.
+
+![Captura del osciloscopio con consigna de 0,20 A pico](potencia/figuras/0_2.png)
+
+*Figura 6. Tensión diferencial en el osciloscopio con consigna de 0,20 A pico.*
+
+![Captura del osciloscopio con consigna de 0,50 A pico](potencia/figuras/0_5.png)
+
+*Figura 7. Tensión diferencial en el osciloscopio con consigna de 0,50 A pico.*
+
 ## Conclusiones
 
 1. El PWM cumple los criterios de simulación para las tres frecuencias, saturación, tiempo muerto y sincronización de adquisición. El autochequeo detectó el error forzado y la simulación con SDF respaldó el funcionamiento del periférico ruteado.
