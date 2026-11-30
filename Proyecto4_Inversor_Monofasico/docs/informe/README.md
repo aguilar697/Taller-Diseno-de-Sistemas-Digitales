@@ -127,6 +127,20 @@ En ambas ramas se midió 1,00 µs de tiempo muerto en las señales lógicas JA, 
 
 **Precisión temporal.** El período configurado fue de 100 µs. El máximo de ISR en reposo fue 7,82 µs. La ISR duró hasta 8,94 µs en operación. Un pulso de JB1 midió 7,55 µs. El período efectivo y el jitter, también durante la exportación UART, quedaron sin medir. Se verificaron 12 tramas con CRC válido, sin fallas ni conversiones perdidas. Las capturas de operación conservaron la secuencia de muestras. [CSV del pulso de JB1](../../Potencia/mediciones_lab_osciloscopio/final_82a8226_12V/jb1/un_pulso_scope_30.csv) · [Tramas UART](../../Potencia/mediciones_lab_osciloscopio/final_82a8226_12V/uart/).
 
+### Evidencia de la demostración funcional
+
+La Figura 4 muestra la Basys 3 conectada a la etapa de potencia y el osciloscopio utilizado para observar la respuesta de la carga.
+
+![Montaje final con la Basys 3, el puente H y el osciloscopio](potencia/figuras/montaje_final.png)
+
+*Figura 4. Montaje de la demostración funcional.*
+
+La Figura 5 muestra cinco ciclos en régimen permanente con el bus fijo en 12 V, una consigna de 0,20 A pico y R3 puenteada. Se presentan las muestras de tensión sobre la resistencia de 3,4 Ω y su componente ajustada a 50 Hz. La amplitud de esa componente fue de 485 mV pico, equivalente a 143 mA pico por ley de Ohm. [CSV del osciloscopio](../../Potencia/mediciones_lab_osciloscopio/final_82a8226_12V/regimen/0a2_scope_16.csv).
+
+![Tensión diferencial sobre la resistencia de medida y ajuste a 50 Hz](resultados/integracion_basys3/regimen_final_0a2_osciloscopio.png)
+
+*Figura 5. Tensión diferencial medida con consigna de 0,20 A pico.*
+
 ## Conclusiones
 
 1. El PWM cumple los criterios de simulación para las tres frecuencias, saturación, tiempo muerto y sincronización de adquisición. El autochequeo detectó el error forzado y la simulación con SDF respaldó el funcionamiento del periférico ruteado.
