@@ -107,6 +107,18 @@ La primera instrumentación mostró picos incluso al conectar punta y retorno al
 
 Tras corregir el retorno, sustituir el devanado y ajustar el cero y el signo del sensor, se obtuvo seguimiento a 3 V en una prueba limitada. Con referencia de 0,1 A pico, la fundamental fue 93,6 mA y el atraso fue de 5,7°. [Registro de puesta en marcha](../../Potencia/04_registro_laboratorio.md#primer-ensayo-completo-del-pr-a-3-v).
 
+### Formas de onda en la carga
+
+Las dos capturas muestran la traza de tensión del osciloscopio con consignas de 0,20 y 0,50 A pico. A 20 ms por división se observan aproximadamente diez ciclos en 200 ms, en concordancia con la referencia de 50 Hz. Las amplitudes de corriente estimadas por UART se presentan en la sección siguiente.
+
+![Captura scope_11 de la señal en la carga con consigna de 0,20 A pico](../../Potencia/mediciones_lab_osciloscopio/formas_onda_carga/scope_11.png)
+
+*Consigna de 0,20 A pico (`scope_11`).*
+
+![Captura scope_7 de la señal en la carga con consigna de 0,50 A pico](../../Potencia/mediciones_lab_osciloscopio/formas_onda_carga/scope_7.png)
+
+*Consigna de 0,50 A pico (`scope_7`). Los cursores abarcan un período de 20 ms.*
+
 ### Validación de la versión presentada
 
 El 26 de noviembre se ensayó la versión 82a8226 a 10 kHz, con bus fijo de 12 V. Se mantuvo el divisor del PR en 24 V. Se eligió esta combinación porque dio el mejor comportamiento del lazo observado durante la puesta a punto en el banco. La tabla usa muestras del ACS712 digitalizadas por el XADC y exportadas por UART. Un desfase negativo indica atraso respecto de la referencia.
@@ -123,7 +135,13 @@ Los cinco puntos excedieron el 10 % de error absoluto. La modulación alcanzó �
 
 El escalón de 0,20 a 0,50 A se estableció en ≈75 ms. El de 0,50 a 1,00 A presentó un pico transitorio y se estableció en ≈60 ms, con amplitud inferior a la inicial. Al insertar R3, la resistencia DC aumentó 45 % y la amplitud observada en el osciloscopio disminuyó aproximadamente 12 % respecto de la previa, con establecimiento en 20–40 ms. [Capturas y tramas](../../Potencia/mediciones_lab_osciloscopio/final_82a8226_12V/README.md).
 
-En ambas ramas se midió 1,00 µs de tiempo muerto en las señales lógicas JA, sin solapamiento en los flancos observados. Con consigna de 1,00 A, el residuo bruto de conmutación llegó a 251 mA pico a pico frente al límite de 200 mA. El filtrado diagnóstico dio 49 mA pico a pico. [Capturas de tiempo muerto](../../Potencia/mediciones_lab_osciloscopio/final_82a8226_12V/README.md#tiempo-muerto-tiempo_muerto) · [Rizado y método de cálculo](../../Potencia/mediciones_lab_osciloscopio/final_82a8226_12V/README.md#rizado-rizado-preliminar).
+**Tiempo muerto.** En la captura de JA3/JA4, el canal 2 baja antes de que suba el canal 1. Los cursores marcan **1,00 µs** entre ambos flancos y las dos órdenes lógicas permanecen bajas durante ese intervalo. También se midieron 1,00 µs en JA1/JA2, sin solapamiento en las transiciones capturadas. [Capturas y CSV de las dos ramas](../../Potencia/mediciones_lab_osciloscopio/final_82a8226_12V/README.md#tiempo-muerto-tiempo_muerto).
+
+![Captura de las órdenes PWM en JA3 y JA4 con 1,00 µs de tiempo muerto entre flancos](../../Potencia/mediciones_lab_osciloscopio/final_82a8226_12V/tiempo_muerto/JA3_JA4_scope_23.png)
+
+*Tiempo muerto en las salidas lógicas de la rama B del puente H.*
+
+Con consigna de 1,00 A, el residuo bruto de conmutación llegó a 251 mA pico a pico frente al límite de 200 mA. El filtrado diagnóstico dio 49 mA pico a pico. [Rizado y método de cálculo](../../Potencia/mediciones_lab_osciloscopio/final_82a8226_12V/README.md#rizado-rizado-preliminar).
 
 **Precisión temporal.** El período configurado fue de 100 µs. El máximo de ISR en reposo fue 7,82 µs. La ISR duró hasta 8,94 µs en operación. Un pulso de JB1 midió 7,55 µs. El período efectivo y el jitter, también durante la exportación UART, quedaron sin medir. Se verificaron 12 tramas con CRC válido, sin fallas ni conversiones perdidas. Las capturas de operación conservaron la secuencia de muestras. [CSV del pulso de JB1](../../Potencia/mediciones_lab_osciloscopio/final_82a8226_12V/jb1/un_pulso_scope_30.csv) · [Tramas UART](../../Potencia/mediciones_lab_osciloscopio/final_82a8226_12V/uart/).
 
