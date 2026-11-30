@@ -145,6 +145,30 @@ Con consigna de 1,00 A, el residuo bruto de conmutación llegó a 251 mA pico a 
 
 **Precisión temporal.** El período configurado fue de 100 µs. El máximo de ISR en reposo fue 7,82 µs. La ISR duró hasta 8,94 µs en operación. Un pulso de JB1 midió 7,55 µs. El período efectivo y el jitter, también durante la exportación UART, quedaron sin medir. Se verificaron 12 tramas con CRC válido, sin fallas ni conversiones perdidas. Las capturas de operación conservaron la secuencia de muestras. [CSV del pulso de JB1](../../Potencia/mediciones_lab_osciloscopio/final_82a8226_12V/jb1/un_pulso_scope_30.csv) · [Tramas UART](../../Potencia/mediciones_lab_osciloscopio/final_82a8226_12V/uart/).
 
+### Evidencia de la demostración funcional
+
+La Figura 4 muestra la Basys 3 conectada a la etapa de potencia y el osciloscopio utilizado para observar la respuesta de la carga.
+
+![Montaje final con la Basys 3, el puente H y el osciloscopio](potencia/figuras/montaje_final.png)
+
+*Figura 4. Montaje de la demostración funcional.*
+
+La Figura 5 muestra cinco ciclos en régimen permanente con el bus fijo en 12 V, una consigna de 0,20 A pico y R3 puenteada. Se presentan las muestras de tensión sobre la resistencia de 3,4 Ω y su componente ajustada a 50 Hz. La amplitud de esa componente fue de 485 mV pico, equivalente a 143 mA pico por ley de Ohm. [CSV del osciloscopio](../../Potencia/mediciones_lab_osciloscopio/final_82a8226_12V/regimen/0a2_scope_16.csv).
+
+![Tensión diferencial sobre la resistencia de medida y ajuste a 50 Hz](resultados/integracion_basys3/regimen_final_0a2_osciloscopio.png)
+
+*Figura 5. Tensión diferencial medida con consigna de 0,20 A pico.*
+
+Las Figuras 6 y 7 muestran las capturas directas del osciloscopio para consignas de 0,20 A y 0,50 A pico. En ambas se observa la tensión diferencial sobre la resistencia de medida, incluidos los picos que aparecen en la traza. La captura de 0,50 A corresponde a un ensayo con bus fijo de 24 V.
+
+![Captura del osciloscopio con consigna de 0,20 A pico](potencia/figuras/0_2.png)
+
+*Figura 6. Tensión diferencial en el osciloscopio con consigna de 0,20 A pico.*
+
+![Captura del osciloscopio con consigna de 0,50 A pico](potencia/figuras/0_5.png)
+
+*Figura 7. Tensión diferencial en el osciloscopio con consigna de 0,50 A pico.*
+
 ## Conclusiones
 
 1. El PWM cumple los criterios de simulación para las tres frecuencias, saturación, tiempo muerto y sincronización de adquisición. El autochequeo detectó el error forzado y la simulación con SDF respaldó el funcionamiento del periférico ruteado.
